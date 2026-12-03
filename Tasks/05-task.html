@@ -105,8 +105,10 @@
                 this.tasks.push(task);
                 this.save();
             },
-            remove(i){
-                this.tasks.splice(i,i)
+            remove(task){
+                let i = this.tasks.indexOf(task)
+                this.tasks.splice(i,1)
+                this.save()
             },
 
             save() {
@@ -180,12 +182,12 @@
                 this.div.append(p);
                 this.div.append(button)
                 console.log(this.div)
-                button.addEventListener("click", function(element){
+                button.addEventListener("click", () => {
                     
                     
-                    dataService.remove()
-                   dataService.save()
-                   this.parentElement.remove()
+                    dataService.remove(this.task)
+                   
+                   button.parentElement.remove()
                 })
                 if (this.task.isDone) {
                     this.div.classList.add("completed");
